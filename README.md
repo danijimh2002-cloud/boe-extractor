@@ -15,6 +15,7 @@ En PowerShell, desde la carpeta del proyecto:
 
 ```powershell
 .venv\Scripts\python -m src.descargar --cuantos 10
+.venv\Scripts\python -m src.preparar
 .venv\Scripts\python -m pytest
 ```
 
