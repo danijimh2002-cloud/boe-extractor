@@ -18,6 +18,22 @@ La regla de oro: solo lo que dice el texto; si no aparece, `null`.
 
 Las modificaciones se quedan en el conjunto: sirven para comprobar que un método no se inventa lo que no está.
 
+## Casos dudosos (decididos con el conjunto de desarrollo)
+
+1. Un solo premio, beca o entidad beneficiaria: `cuantia_max_beneficiario` es igual a `cuantia_total`.
+2. No se calcula: si el total solo sale de sumar o multiplicar cifras, `cuantia_total` es `null`.
+3. Solo dan una mensualidad: `cuantia_max_beneficiario` es `null`.
+4. Varios máximos según el tipo de proyecto: se anota el más alto.
+5. Días sin decir si son hábiles o naturales: se anota el número y `plazo_unidad` es `null`.
+6. "Finalizará el tercer día hábil": `3` y `"dias_habiles"`.
+7. Si el primer párrafo de beneficiarios es un título, se toma el que dice quién puede pedirla; si solo presenta una lista, se incluye la lista.
+
+## Casos especiales
+
+- Si el primer párrafo de "Beneficiarios" solo presenta una lista de quién puede pedir la ayuda, se incluyen los puntos de la lista separados por un espacio. Al comparar se ignoran los saltos de línea.
+- Si hay cuantías parciales y el texto no da el total, `cuantia_total` es `null`: no se suman.
+- Si el plazo no dice si los días son hábiles o naturales, se anota el número y `plazo_unidad` queda `null`.
+
 ## Cómo rellenar
 
 1. Abre el documento y su entrada en `datos/etiquetas.json` (mismo `id`).
