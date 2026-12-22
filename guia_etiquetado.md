@@ -34,6 +34,19 @@ Las modificaciones se quedan en el conjunto: sirven para comprobar que un métod
 - Si hay cuantías parciales y el texto no da el total, `cuantia_total` es `null`: no se suman.
 - Si el plazo no dice si los días son hábiles o naturales, se anota el número y `plazo_unidad` queda `null`.
 
+## Casos aparecidos al etiquetar la evaluación
+
+Se apuntan para que las etiquetas sean coherentes. No se usan para ajustar los métodos.
+
+1. Plazos distintos para la entidad y para la persona: el de la entidad.
+2. Plazos para un anticipo y para la ayuda: el de la ayuda.
+3. Varios periodos con la misma duración: esa duración.
+4. Importe "máximo anual" de una sola beca: se anota como total y como máximo.
+5. Modificación que solo dice lo que se añade: `cuantia_total` es `null`.
+6. Máximos distintos en cada fase de una beca: el más alto.
+7. Si el primer párrafo de beneficiarios ya dice quién puede y luego lista requisitos, solo ese párrafo.
+8. Si "Beneficiarios" solo pone una condición, se anota ese párrafo tal cual.
+
 ## Cómo rellenar
 
 1. Abre el documento y su entrada en `datos/etiquetas.json` (mismo `id`).

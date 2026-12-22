@@ -4,8 +4,14 @@ Extraer de convocatorias de ayudas y becas del BOE un JSON con organismo, plazo,
 y medir cuánto se equivoca cada método: reglas, modelo local y modelo local con validación.
 
 ## Estado
-Descarga, etiquetado del grupo de desarrollo (30 de 80 documentos, a mano, criterios en
-`guia_etiquetado.md`) y primer método: reglas. Faltan el modelo local, la validación y la medida final.
+Descarga, etiquetado de los 80 documentos y primer método: reglas. Faltan el modelo local,
+la validación y la medida final.
+
+## Cómo se han hecho las etiquetas
+Las propone un modelo de lenguaje: me hace preguntas sobre los criterios, respondo y él rellena las
+fichas; después yo las corrijo y verifico contra el texto. Los criterios están en
+`guia_etiquetado.md`. Además, un segundo asistente (Claude) las revisó y propuso correcciones, que
+aprobé antes de aplicarlas. No son, por tanto, etiquetas escritas desde cero a mano.
 
 ## Resultados (provisionales)
 Método de reglas sobre los **30 documentos de desarrollo**:
@@ -24,7 +30,8 @@ Método de reglas sobre los **30 documentos de desarrollo**:
 
 **Esta cifra es optimista:** las reglas se ajustaron mirando estos mismos documentos (la primera
 medida, antes de afinarlas, fue 226/240, un 94,2 %). El resultado que cuenta será el de los 50 de
-evaluación, que todavía no están etiquetados ni se han usado para escribir reglas.
+evaluación, que todavía no se han medido. No se han usado para escribir reglas: el código quedó
+fijado antes de revisar sus etiquetas.
 
 Fallos que quedan: dos concesiones directas a una sola entidad, donde el máximo por beneficiario es
 el total, y dos textos con un apartado de beneficiarios fuera de lo habitual.
