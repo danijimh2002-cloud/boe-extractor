@@ -10,7 +10,7 @@ import argparse
 import json
 from pathlib import Path
 
-from src import modelo, reglas
+from src import modelo, reglas, validar
 from src.preparar import CAMPOS, DATOS
 
 RESULTADOS = ("acierto", "inventado", "olvidado", "erroneo")
@@ -61,15 +61,18 @@ def tabla(resumen: dict, documentos: int) -> str:
 
 def predicciones(metodo: str, grupo: str, textos: dict[str, str]) -> dict:
     """Lo que saca cada método. Las del modelo se guardan porque tarda mucho en calcularlas."""
-    if metodo == "modelo":
-        return modelo.predecir(textos, DATOS / f"predicciones_{grupo}.json")
+    if metodo in ("modelo", "validacion"):
+        guardadas = modelo.predecir(textos, DATOS / f"predicciones_{grupo}.json")
+        if metodo == "modelo":
+            return guardadas
+        return {i: validar.validar(guardadas[i], texto) for i, texto in textos.items()}
     return {i: reglas.extraer(texto) for i, texto in textos.items()}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(prog="src.evaluar")
     ap.add_argument("--grupo", choices=("desarrollo", "evaluacion"), default="desarrollo")
-    ap.add_argument("--metodo", choices=("reglas", "modelo"), default="reglas")
+    ap.add_argument("--metodo", choices=("reglas", "modelo", "validacion"), default="reglas")
     ap.add_argument("--fallos", action="store_true", help="enseña cada fallo")
     args = ap.parse_args()
 

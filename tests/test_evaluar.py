@@ -51,3 +51,11 @@ def test_predicciones_del_modelo_van_a_un_archivo_por_grupo(monkeypatch, tmp_pat
 def test_predicciones_de_reglas(monkeypatch):
     monkeypatch.setattr(modulo.reglas, "extraer", lambda texto: entrada(organismo=texto))
     assert modulo.predicciones("reglas", "desarrollo", {"a": "x"})["a"]["organismo"] == "x"
+
+
+def test_predicciones_con_validacion_usan_las_del_modelo_ya_guardadas(monkeypatch, tmp_path):
+    monkeypatch.setattr(modulo.modelo, "predecir", lambda textos, ruta: {"a": entrada(organismo="m")})
+    monkeypatch.setattr(modulo.validar, "validar", lambda p, texto: {**p, "tipo": texto})
+    monkeypatch.setattr(modulo, "DATOS", tmp_path)
+    r = modulo.predicciones("validacion", "desarrollo", {"a": "x"})
+    assert (r["a"]["organismo"], r["a"]["tipo"]) == ("m", "x")
