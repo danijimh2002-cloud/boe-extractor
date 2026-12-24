@@ -1,11 +1,36 @@
 # boe-extractor
 
-Extraer de convocatorias de ayudas y becas del BOE un JSON con organismo, plazo, cuantía y beneficiarios,
-y medir cuánto se equivoca cada método: reglas, modelo local y modelo local con validación.
+Comparativa de tres métodos para extraer datos estructurados de convocatorias de ayudas y becas
+publicadas en el BOE: reglas, un modelo de lenguaje local y el modelo local con validación.
 
-## Estado
-Los tres métodos están medidos sobre 30 documentos nuevos. El mejor es el modelo local con validación:
-87,9 % de los campos acertados.
+De cada documento se obtienen ocho campos en formato JSON: tipo, organismo, número, unidad y fecha
+límite del plazo, cuantía total, cuantía máxima por beneficiario y beneficiarios.
+
+## Resumen
+
+Medido sobre 30 documentos nuevos (240 campos):
+
+| Método | Campos acertados |
+|---|---|
+| Reglas | 79,2 % |
+| Modelo local | 80,8 % |
+| **Modelo local + validación** | **87,9 %** |
+
+- La validación, sin IA, reduce los valores olvidados del modelo de 15 a 2.
+- El principal punto débil es el campo «organismo» (53 % como máximo).
+
+## Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `src/descargar.py` | Descarga los extractos del BOE |
+| `src/preparar.py` | Crea las fichas de etiquetado y reparte los documentos |
+| `src/reglas.py` | Método 1: patrones de texto |
+| `src/modelo.py` | Método 2: modelo local con Ollama |
+| `src/validar.py` | Método 3: correcciones sobre la respuesta del modelo |
+| `src/evaluar.py` | Compara cada método con las etiquetas |
+| `datos/` | Etiquetas, reparto y predicciones del modelo |
+| `tests/` | Pruebas con pytest |
 
 ## Cómo se han hecho las etiquetas
 Las propone un modelo de lenguaje: me hace preguntas sobre los criterios, respondo y él rellena las
@@ -102,19 +127,25 @@ Dónde falla:
 ## Tecnologías
 Python (biblioteca estándar), pytest y [Ollama](https://ollama.com) para el modelo local.
 
-## Cómo ejecutarlo
+## Instalación y uso
+
 En PowerShell, desde la carpeta del proyecto:
 
 ```powershell
-.venv\Scripts\python -m src.descargar --cuantos 10
-.venv\Scripts\python -m src.preparar
-.venv\Scripts\python -m src.evaluar --fallos
-.venv\Scripts\python -m src.evaluar --grupo evaluacion
-ollama pull qwen3.5:4b
-.venv\Scripts\python -m src.evaluar --metodo modelo --grupo evaluacion
-.venv\Scripts\python -m src.evaluar --metodo validacion --grupo final
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m pytest
 ```
+
+Para descargar documentos del BOE:
+
+```powershell
+.venv\Scripts\python -m src.descargar --cuantos 10
+```
+
+Los textos originales (`datos/crudo/`) no se incluyen en el repositorio. La descarga trae las
+convocatorias más recientes, que no son las usadas en las mediciones, así que las tablas no se pueden
+reproducir solo con estos comandos.
 
 ## Fuente de los datos
 Agencia Estatal Boletín Oficial del Estado, https://www.boe.es (reutilización según su aviso legal).
