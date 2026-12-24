@@ -4,8 +4,8 @@ Extraer de convocatorias de ayudas y becas del BOE un JSON con organismo, plazo,
 y medir cuánto se equivoca cada método: reglas, modelo local y modelo local con validación.
 
 ## Estado
-Descarga, etiquetado de los 80 documentos y primer método medido: reglas. Faltan el modelo local
-y la validación.
+Descarga, etiquetado de los 80 documentos y dos métodos medidos: reglas y modelo local. Falta el
+modelo local con validación.
 
 ## Cómo se han hecho las etiquetas
 Las propone un modelo de lenguaje: me hace preguntas sobre los criterios, respondo y él rellena las
@@ -13,36 +13,58 @@ fichas; después yo las corrijo y verifico contra el texto. Los criterios están
 `guia_etiquetado.md`. Además, un segundo asistente (Claude) las revisó y propuso correcciones, que
 aprobé antes de aplicarlas. No son, por tanto, etiquetas escritas desde cero a mano.
 
-## Resultados del método de reglas
-| Campo | Desarrollo (30) | Evaluación (50) |
+## Resultados
+| Campo | Reglas, desarrollo (30) | Reglas, evaluación (50) | Modelo, desarrollo (30) | Modelo, evaluación (50) |
+|---|---|---|---|---|
+| tipo | 100 % | 92 % | 100 % | 100 % |
+| organismo | 100 % | 70 % | 83 % | 66 % |
+| plazo_numero | 100 % | 92 % | 93 % | 92 % |
+| plazo_unidad | 100 % | 96 % | 87 % | 86 % |
+| plazo_fecha_fin | 100 % | 90 % | 100 % | 100 % |
+| cuantia_total | 100 % | 78 % | 87 % | 86 % |
+| cuantia_max_beneficiario | 93 % | 76 % | 83 % | 86 % |
+| beneficiarios | 93 % | 72 % | 90 % | 78 % |
+| **Total** | **98,3 %** (236/240) | **83,2 %** (333/400) | **90,4 %** (217/240) | **86,8 %** (347/400) |
+
+**Las cifras que cuentan son las de evaluación.** Las de desarrollo son optimistas porque cada método
+se ajustó mirando esos documentos.
+
+| En los 50 de evaluación | Reglas | Modelo |
 |---|---|---|
-| tipo | 100 % | 92 % |
-| organismo | 100 % | 70 % |
-| plazo_numero | 100 % | 92 % |
-| plazo_unidad | 100 % | 96 % |
-| plazo_fecha_fin | 100 % | 90 % |
-| cuantia_total | 100 % | 78 % |
-| cuantia_max_beneficiario | 93 % | 76 % |
-| beneficiarios | 93 % | 72 % |
-| **Total** | **236/240 (98,3 %)** | **333/400 (83,2 %)** |
+| Valores inventados | 6 | 12 |
+| Valores olvidados | 38 | 14 |
+| Valores erróneos | 23 | 27 |
 
-**La cifra que cuenta es la de evaluación.** La de desarrollo es optimista porque las reglas se
-ajustaron mirando esos documentos (antes de afinarlas fue 226/240, un 94,2 %). Las reglas quedaron
-fijadas en el commit `3b161c5`, antes de revisar las etiquetas de evaluación, y no se han cambiado
-después de medir.
+El modelo acierta 14 campos más y pierde menos al pasar a documentos nuevos (3,6 puntos frente a 15,1),
+pero inventa el doble. Con 50 documentos la diferencia total es pequeña y no conviene darle mucho peso.
 
-En evaluación hubo 6 valores inventados (todos en `cuantia_total`), 38 olvidados y 23 erróneos.
-Dónde fallan:
-- **Organismo:** nombres con siglas añadidas (E.P.E., M.P.), organismos que no estaban entre las
-  palabras previstas (Comisión, ICEX, Subsecretaría) y cabeceras con otra redacción.
-- **Modificaciones:** las que se anuncian como «disponibilidad de crédito» o «periodo adicional» se
-  toman por convocatorias.
-- **Importes y beneficiarios:** encabezados y frases que no aparecían en los 30 de desarrollo.
+### Reglas
+Quedaron fijadas en el commit `3b161c5`, antes de revisar las etiquetas de evaluación, y no se han
+cambiado después de medir. Antes de afinarlas sacaban 226/240 en desarrollo (94,2 %). Fallan sobre
+todo con siglas añadidas al organismo (E.P.E., M.P.), organismos no previstos (Comisión, ICEX,
+Subsecretaría), modificaciones anunciadas como «disponibilidad de crédito» y encabezados que no
+aparecían en desarrollo.
 
-Algunos fallos son de forma (por ejemplo, un «1.» delante de la frase); se cuentan como fallos igual.
+### Modelo local
+`qwen3.5:4b` con Ollama, sin razonamiento previo y con temperatura 0, en un portátil Ryzen 5 5500U
+con 15 GB de memoria y sin gráfica dedicada. Mediana de 40 segundos por documento; los 50 de
+evaluación tardaron 37 minutos. Con la memoria llena (0,1 GB libres) llegó a tardar más de 15 minutos
+por documento.
+
+Las instrucciones partieron de la guía de etiquetado tal como estaba al fijar las reglas y se
+ajustaron dos veces con desarrollo (78,3 % → 86,2 % → 90,4 %). Se fijaron en el commit `f02e327`,
+antes de medir la evaluación.
+
+Dónde falla:
+- **Organismo:** añade un cargo que no toca («Dirección General del…») o deja las siglas.
+- **Plazos en meses:** a veces los deja vacíos.
+- **Cuantías:** toma otras cifras del texto como total o como máximo.
+- **Beneficiarios:** corta el párrafo antes de tiempo.
+- **Copia de las instrucciones:** en un documento devolvió como organismo «Dirección del Instituto X»,
+  que era un ejemplo escrito en las instrucciones.
 
 ## Tecnologías
-Python (biblioteca estándar) y pytest.
+Python (biblioteca estándar), pytest y [Ollama](https://ollama.com) para el modelo local.
 
 ## Cómo ejecutarlo
 En PowerShell, desde la carpeta del proyecto:
@@ -52,6 +74,8 @@ En PowerShell, desde la carpeta del proyecto:
 .venv\Scripts\python -m src.preparar
 .venv\Scripts\python -m src.evaluar --fallos
 .venv\Scripts\python -m src.evaluar --grupo evaluacion
+ollama pull qwen3.5:4b
+.venv\Scripts\python -m src.evaluar --metodo modelo --grupo evaluacion
 .venv\Scripts\python -m pytest
 ```
 
