@@ -1,5 +1,6 @@
 import pytest
 
+from src import evaluar as modulo
 from src.evaluar import CAMPOS, evaluar, juzgar
 
 
@@ -32,3 +33,21 @@ def test_evaluar_se_niega_a_medir_sin_revisar():
     etiquetas = {"a": {**entrada(), "revisado": False}}
     with pytest.raises(ValueError, match="sin revisar"):
         evaluar(etiquetas, {"a": entrada()}, ["a"])
+
+
+def test_predicciones_del_modelo_van_a_un_archivo_por_grupo(monkeypatch, tmp_path):
+    pedido = {}
+
+    def predecir(textos, ruta):
+        pedido.update(textos=textos, ruta=ruta)
+        return {"a": entrada()}
+
+    monkeypatch.setattr(modulo.modelo, "predecir", predecir)
+    monkeypatch.setattr(modulo, "DATOS", tmp_path)
+    assert modulo.predicciones("modelo", "desarrollo", {"a": "texto"}) == {"a": entrada()}
+    assert pedido == {"textos": {"a": "texto"}, "ruta": tmp_path / "predicciones_desarrollo.json"}
+
+
+def test_predicciones_de_reglas(monkeypatch):
+    monkeypatch.setattr(modulo.reglas, "extraer", lambda texto: entrada(organismo=texto))
+    assert modulo.predicciones("reglas", "desarrollo", {"a": "x"})["a"]["organismo"] == "x"

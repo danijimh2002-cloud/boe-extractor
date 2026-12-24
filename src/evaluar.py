@@ -2,6 +2,7 @@
 
 Uso (PowerShell):
     python -m src.evaluar --fallos
+    python -m src.evaluar --metodo modelo     (necesita Ollama en marcha; es lento)
 
 Por defecto mide solo el grupo de desarrollo. El de evaluación se reserva para el final.
 """
@@ -9,7 +10,7 @@ import argparse
 import json
 from pathlib import Path
 
-from src import reglas
+from src import modelo, reglas
 from src.preparar import CAMPOS, DATOS
 
 RESULTADOS = ("acierto", "inventado", "olvidado", "erroneo")
@@ -58,19 +59,27 @@ def tabla(resumen: dict, documentos: int) -> str:
     return "\n".join(lineas)
 
 
+def predicciones(metodo: str, grupo: str, textos: dict[str, str]) -> dict:
+    """Lo que saca cada método. Las del modelo se guardan porque tarda mucho en calcularlas."""
+    if metodo == "modelo":
+        return modelo.predecir(textos, DATOS / f"predicciones_{grupo}.json")
+    return {i: reglas.extraer(texto) for i, texto in textos.items()}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="src.evaluar")
     ap.add_argument("--grupo", choices=("desarrollo", "evaluacion"), default="desarrollo")
+    ap.add_argument("--metodo", choices=("reglas", "modelo"), default="reglas")
     ap.add_argument("--fallos", action="store_true", help="enseña cada fallo")
     args = ap.parse_args()
 
     ids = json.loads((DATOS / "reparto.json").read_text(encoding="utf-8"))[args.grupo]
     etiquetas = {e["id"]: e for e in json.loads((DATOS / "etiquetas.json").read_text(encoding="utf-8"))}
     crudo: Path = DATOS / "crudo"
-    predicciones = {i: reglas.extraer((crudo / f"{i}.txt").read_text(encoding="utf-8")) for i in ids}
+    textos = {i: (crudo / f"{i}.txt").read_text(encoding="utf-8") for i in ids}
 
-    resumen, fallos = evaluar(etiquetas, predicciones, ids)
-    print(f"Método: reglas. Grupo: {args.grupo}. Documentos: {len(ids)}.\n")
+    resumen, fallos = evaluar(etiquetas, predicciones(args.metodo, args.grupo, textos), ids)
+    print(f"Método: {args.metodo}. Grupo: {args.grupo}. Documentos: {len(ids)}.\n")
     print(tabla(resumen, len(ids)))
     if args.fallos:
         for i, campo, resultado, esperado, obtenido in fallos:

@@ -1,0 +1,306 @@
+{
+  "huella": "2bc66c97a781",
+  "modelo": "qwen3.5:4b",
+  "predicciones": {
+    "BOE-B-2026-30039": {
+      "tipo": "convocatoria",
+      "organismo": "Dirección del Museo Nacional Centro de Arte Reina Sofía",
+      "plazo_numero": 25,
+      "plazo_unidad": "dias_habiles",
+      "plazo_fecha_fin": null,
+      "cuantia_total": 21000,
+      "cuantia_max_beneficiario": 21000,
+      "beneficiarios": "Personas físicas, mayores de edad, de forma individual, así como proyectos de investigación realizados conjuntamente por varias personas. En este caso, deberá designarse una única persona solicitante, que tendrá a todos los efectos, la condición de beneficiaria de la beca. Se debe estar en posesión de la titulación académica oficial de Licenciatura o Grado en Historia, Historia del Arte, Bellas Artes, Humanidades, o equivalente. Las titulaciones universitarias expedidas en el extranjero deberán contar con la homologación del Ministerio de Ciencia, Innovación y Universidades, con fecha previa a la presentación de la solicitud. Los candidatos deben tener una trayectoria profesional demostrable de al menos dos años en el ámbito de especialidad de la beca."
+    },
+    "BOE-B-2026-30090": {
+      "tipo": "convocatoria",
+      "organismo": "Mando de Adiestramiento y Doctrina",
+      "plazo_numero": 10,
+      "plazo_unidad": "dias_habiles",
+      "plazo_fecha_fin": null,
+      "cuantia_total": 18400.0,
+      "cuantia_max_beneficiario": 4600.0,
+      "beneficiarios": "Podrá solicitar las ayudas el personal destinado en la estructura del Ejército de Tierra, en situación de servicio activo o reserva, que no tenga previsto su pase a Retiro durante el desarrollo del máster, y que se encuentre incluido en alguna de las prioridades relacionadas en el artículo 4 de la convocatoria."
+    },
+    "BOE-B-2026-30833": {
+      "tipo": "convocatoria",
+      "organismo": "Subsecretaría de Asuntos Exteriores, Unión Europea y Cooperación",
+      "plazo_numero": 15,
+      "plazo_unidad": "dias_habiles",
+      "plazo_fecha_fin": null,
+      "cuantia_total": 87750,
+      "cuantia_max_beneficiario": 750,
+      "beneficiarios": "Españoles que hayan sido admitidos para cursar el Máster de Formación Permanente en Diplomacia y Relaciones Internacionales de acuerdo con la Orden AUC/329/2026, de 31 de marzo, por la que se anuncia la impartición del Máster de Formación Permanente en Diplomacia y Relaciones Internacionales de la Escuela Diplomática, para el curso 2026-2027."
+    },
+    "BOE-B-2026-30861": {
+      "tipo": "convocatoria",
+      "organismo": "Presidencia de la Agencia Estatal de Investigación",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": "2026-10-29",
+      "cuantia_total": 20100000.0,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Podrán ser entidades beneficiarias, de acuerdo con lo establecido en el artículo 6 de la convocatoria, las empresas, entre las que se incluyen las empresas spin-off y las Jóvenes Empresas Innovadoras, los centros tecnológicos, los centros de apoyo a la innovación tecnológica, las asociaciones empresariales y los parques científicos y tecnológicos."
+    },
+    "BOE-B-2026-30862": {
+      "tipo": "convocatoria",
+      "organismo": "Presidencia de la Agencia Estatal de Investigación",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": "2026-10-19",
+      "cuantia_total": 12000000.0,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Podrán ser beneficiarias de las ayudas, las entidades que desarrollen los proyectos y las actuaciones, seleccionados en los programas y actuaciones concertadas, en las que la Agencia Estatal de Investigación actúa como organismo financiador, y que se recogen a continuación:"
+    },
+    "BOE-B-2026-30926": {
+      "tipo": "convocatoria",
+      "organismo": "Dirección General de Casa África",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": "2027-05-02",
+      "cuantia_total": 2000.0,
+      "cuantia_max_beneficiario": 2000.0,
+      "beneficiarios": "Podrán solicitar el premio aquellas personas físicas, mayores de 18 años, autoras de ensayos inéditos escritos en español, inglés, francés o portugués, que versen sobre el tema relacionado con el conteniente africano de esta convocatoria."
+    },
+    "BOE-B-2026-31649": {
+      "tipo": "convocatoria",
+      "organismo": "Secretaría General de Formación Profesional",
+      "plazo_numero": 10,
+      "plazo_unidad": "dias_naturales",
+      "plazo_fecha_fin": null,
+      "cuantia_total": 35000000.0,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Entidades de formación y agrupaciones de entidades establecidas en el artículo 12 de la Orden EFP/705/2022, de 20 de julio, quienes deberán cumplir con los requisitos establecidos en el artículo 13 de la misma"
+    },
+    "BOE-B-2026-31900": {
+      "tipo": "convocatoria",
+      "organismo": "Presidencia de la Agencia Estatal de Investigación",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": "2026-11-24",
+      "cuantia_total": 724000000.0,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Podrán ser entidades beneficiarias de las ayudas, de conformidad con el artículo 7 de la convocatoria, los organismos públicos de investigación, las universidades públicas y privadas, las entidades e instituciones sanitarias públicas y privadas sin ánimo de lucro, los Institutos de investigación sanitaria acreditados, los Centros Tecnológicos y los Centros de Apoyo a la Innovación Tecnológica, y otros centros de I+D+i, públicos y privados sin ánimo de lucro. También podrán ser entidades beneficiarias los centros de I+D a que se refiere la disposición adicional decimocuarta de la Ley 14/2011, de 1 de junio, de la Ciencia, la Tecnología y la Innovación, y los centros públicos de I+D+i de investigación agraria o alimentaria dependientes de las Comunidades Autónomas, integrados en el sistema INIA (CSIC)-CCAA y otros órganos análogos que desarrollen actividades de I+D+I"
+    },
+    "BOE-B-2026-32787": {
+      "tipo": "convocatoria",
+      "organismo": "Presidencia del Consejo Superior de Deportes",
+      "plazo_numero": 30,
+      "plazo_unidad": "dias_naturales",
+      "plazo_fecha_fin": null,
+      "cuantia_total": null,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Las Universidades públicas y privadas a las que se les haya concedido la organización, de una o varias modalidades deportivas, de la fase final de los CEU 2026 mediante Resolución por la que se resuelve la celebración de los Campeonatos de España Universitarios 2026 convocados por el Consejo Superior de Deportes y las entidades organizadoras de los mismos."
+    },
+    "BOE-B-2026-33886": {
+      "tipo": "convocatoria",
+      "organismo": "Presidencia del Consejo Superior de Deportes",
+      "plazo_numero": 15,
+      "plazo_unidad": "dias_habiles",
+      "plazo_fecha_fin": null,
+      "cuantia_total": null,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Real Federación Española de Fútbol."
+    },
+    "BOE-B-2026-34370": {
+      "tipo": "convocatoria",
+      "organismo": "Presidencia del Consejo Superior de Deportes",
+      "plazo_numero": 15,
+      "plazo_unidad": "dias_habiles",
+      "plazo_fecha_fin": null,
+      "cuantia_total": null,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Liga Nacional de Fútbol Profesional."
+    },
+    "BOE-B-2026-35360": {
+      "tipo": "convocatoria",
+      "organismo": "Centro de Investigaciones Sociológicas",
+      "plazo_numero": 15,
+      "plazo_unidad": "dias_habiles",
+      "plazo_fecha_fin": null,
+      "cuantia_total": 1364.0,
+      "cuantia_max_beneficiario": 682.0,
+      "beneficiarios": "Podrán ser beneficiarios las personas físicas de nacionalidad española, los nacionales de los Estados miembros de la Unión Europea, y los nacionales de terceros países con residencia legal en España que desarrollen su actividad investigadora en nuestro país."
+    },
+    "BOE-B-2026-36012": {
+      "tipo": "convocatoria",
+      "organismo": "Ministerio de Agricultura, Pesca y Alimentación",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": "2026-12-03",
+      "cuantia_total": null,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Podrán participar en el premio las almazaras autorizadas que tengan su sede social en España y cumplan con lo establecido en la Orden APA/379/2023, de 8 de abril y en la convocatoria."
+    },
+    "BOE-B-2026-36326": {
+      "tipo": "convocatoria",
+      "organismo": "Secretaría de Estado de Energía",
+      "plazo_numero": 1,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": null,
+      "cuantia_total": 1400000.0,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Las personas jurídicas titulares de autorizaciones de aprovechamiento de residuos mineros (Sección B) o de permisos de investigación, concesiones de explotación o reservas a favor del estado previstos en la Ley 22/1973, de 21 de julio."
+    },
+    "BOE-B-2026-36910": {
+      "tipo": "convocatoria",
+      "organismo": "Secretaría de Estado de Telecomunicaciones e Infraestructuras Digitales",
+      "plazo_numero": 3,
+      "plazo_unidad": "dias_habiles",
+      "plazo_fecha_fin": null,
+      "cuantia_total": 15000000.0,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Podrán convertirse en entidades beneficiarias todas aquellas que cumplan los requisitos establecidos en el artículo 8 de la Orden ETD/1236/2023, de 14 de noviembre, para el Subprograma de IPCEI-CIS por estar incluidas en la Decisión de la Comisión Europea C(2023) 8552 final de 5 de diciembre."
+    },
+    "BOE-B-2026-37128": {
+      "tipo": "convocatoria",
+      "organismo": "Secretaría General de Formación Profesional",
+      "plazo_numero": 15,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": null,
+      "cuantia_total": 15000000000.0,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Las administraciones públicas competentes en materia de formación profesional."
+    },
+    "BOE-B-2026-37945": {
+      "tipo": "convocatoria",
+      "organismo": "Secretaría de Estado de Educación",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": "2026-12-03",
+      "cuantia_total": 247315.5,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "centros docentes españoles sostenidos con fondos públicos."
+    },
+    "BOE-B-2026-37947": {
+      "tipo": "convocatoria",
+      "organismo": "Dirección General del Servicio Público de Empleo Estatal",
+      "plazo_numero": 20,
+      "plazo_unidad": "dias_habiles",
+      "plazo_fecha_fin": null,
+      "cuantia_total": 250000000.0,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Podrán solicitar subvenciones las siguientes entidades: a) Las entidades de formación, públicas o privadas, inscritas en el Registro correspondiente con presencia en más de una comunidad autónoma. b) Las empresas que estén inscritas en el correspondiente Registro y dispongan de las instalaciones que permitan la impartición de las especialidades formativas que solicitan en, al menos, dos comunidades autónomas. c) Las agrupaciones previstas en el artículo 6.2 de la Orden TMS/368/2019, de 28 de marzo, con presencia en más de una comunidad autónoma."
+    },
+    "BOE-B-2026-38456": {
+      "tipo": "convocatoria",
+      "organismo": "Dirección General del Servicio Público de Empleo Estatal",
+      "plazo_numero": 5,
+      "plazo_unidad": "dias_naturales",
+      "plazo_fecha_fin": null,
+      "cuantia_total": 25000000.0,
+      "cuantia_max_beneficiario": 25000000.0,
+      "beneficiarios": "Los órganos de la Administración General del Estado en las ciudades autónomas de Ceuta y Melilla, que en el ámbito de colaboración con el Servicio Público de Empleo Estatal contraten trabajadores desempleados para la realización de obras y servicios de interés general y social, que cumplan los requisitos establecidos en el artículo 43 del Real Decreto 818/2021, de 28 de septiembre."
+    },
+    "BOE-B-2026-39074": {
+      "tipo": "convocatoria",
+      "organismo": "Dirección General del Instituto de la Cinematografía y de las Artes Audiovisuales",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": "2027-03-18",
+      "cuantia_total": 20000000.0,
+      "cuantia_max_beneficiario": 1000000.0,
+      "beneficiarios": "Empresas productoras independientes."
+    },
+    "BOE-B-2026-39753": {
+      "tipo": "convocatoria",
+      "organismo": "Ministerio del Interior",
+      "plazo_numero": 10,
+      "plazo_unidad": "dias_habiles",
+      "plazo_fecha_fin": null,
+      "cuantia_total": 2104781.0,
+      "cuantia_max_beneficiario": 60000.0,
+      "beneficiarios": "Entidades locales incluidas en la relación de municipios designados como «municipios zona I» y como municipios sede de «ECD» o «ABRS» en los Planes de Emergencia Nuclear exteriores a las instalaciones nucleares en las que la gestión del nivel exterior de respuesta de las emergencias que de ellas se deriven sean gestionadas por el Plan Básico de Emergencia Nuclear (PLABEN), que cuenten con un PAMEN aprobado por acuerdo del órgano competente de la entidad, previo informe del órgano ejecutivo del PEN, y ratificado por el director del PEN."
+    },
+    "BOE-B-2026-39857": {
+      "tipo": "convocatoria",
+      "organismo": "Secretaría de Estado de Educación",
+      "plazo_numero": 15,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": null,
+      "cuantia_total": 49740.0,
+      "cuantia_max_beneficiario": 4974.0,
+      "beneficiarios": "Podrán participar en esta convocatoria las personas que sean docentes en activos en centros de enseñanza con fondos públicos o privados de cualquiera de las especialidades de las enseñanzas regladas del sistema educativo español de nivel no universitario."
+    },
+    "BOE-B-2026-39876": {
+      "tipo": "modificacion",
+      "organismo": "Dirección del Instituto de Salud Carlos III",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": null,
+      "cuantia_total": 186592446.25,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": null
+    },
+    "BOE-B-2026-40206": {
+      "tipo": "convocatoria",
+      "organismo": "Subsecretario de Asuntos Exteriores, Unión Europea y Cooperación",
+      "plazo_numero": 15,
+      "plazo_unidad": "dias_habiles",
+      "plazo_fecha_fin": null,
+      "cuantia_total": 344358.0,
+      "cuantia_max_beneficiario": 11108.32,
+      "beneficiarios": "Españoles que hayan superado el Máster de Formación Permanente en Diplomacia y Relaciones Internacionales, impartido en la Escuela Diplomática, así como españoles que hayan superado el Máster en Diplomacia y Función Pública Internacional, impartido en el CEI-Fundación Privada Centro de Estudios Internacionales."
+    },
+    "BOE-B-2026-41100": {
+      "tipo": "modificacion",
+      "organismo": "Secretaría de Estado de Política Territorial",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": null,
+      "cuantia_total": 2063338298.51,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": null
+    },
+    "BOE-B-2026-41118": {
+      "tipo": "modificacion",
+      "organismo": "Dirección del Instituto de Salud Carlos III",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": null,
+      "cuantia_total": 34855345.0,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": null
+    },
+    "BOE-B-2026-41244": {
+      "tipo": "convocatoria",
+      "organismo": "Secretaría de Estado de Vivienda y Agenda Urbana",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": null,
+      "cuantia_total": 42000000.0,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Podrán obtener la condición de beneficiarias las sociedades mercantiles con personalidad jurídica propia, legalmente constituidas en España y debidamente inscritas en el registro correspondiente, así como las entidades con personalidad jurídica propia constituidas por varias entidades integrantes, en los términos previstos en las bases reguladoras y en la convocatoria. Únicamente tendrán la condición de beneficiarias las pequeñas, medianas empresas y microempresas, quedando expresamente excluidas las grandes empresas."
+    },
+    "BOE-B-2026-41245": {
+      "tipo": "convocatoria",
+      "organismo": "Secretaría de Estado de Vivienda y Agenda Urbana",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": null,
+      "cuantia_total": 3000000,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": "Podrán obtener la condición de beneficiarias las sociedades mercantiles con personalidad jurídica propia, legalmente constituidas en España y debidamente inscritas en el registro correspondiente, así como las entidades con personalidad jurídica propia constituidas por varias entidades integrantes, en los términos previstos en las bases reguladoras y en la convocatoria."
+    },
+    "BOE-B-2026-41415": {
+      "tipo": "modificacion",
+      "organismo": "Secretaría General de Universidades",
+      "plazo_numero": null,
+      "plazo_unidad": null,
+      "plazo_fecha_fin": "2026-12-31",
+      "cuantia_total": null,
+      "cuantia_max_beneficiario": null,
+      "beneficiarios": null
+    },
+    "BOE-B-2026-41494": {
+      "tipo": "convocatoria",
+      "organismo": "Dirección del Centro Universitario de la Guardia Civil",
+      "plazo_numero": 15,
+      "plazo_unidad": "dias_habiles",
+      "plazo_fecha_fin": null,
+      "cuantia_total": 24000.0,
+      "cuantia_max_beneficiario": 6000.0,
+      "beneficiarios": "Podrán ser beneficiarios las personas físicas, jurídicas, y agrupaciones de personas físicas o jurídicas, públicas o privadas, comunidades de bienes u otras unidades económicas con domicilio en la Unión Europea, que puedan llevar a cabo los proyectos de investigación en el ámbito de la seguridad."
+    }
+  }
+}
