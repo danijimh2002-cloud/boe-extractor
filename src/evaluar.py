@@ -71,7 +71,7 @@ def predicciones(metodo: str, grupo: str, textos: dict[str, str]) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(prog="src.evaluar")
-    ap.add_argument("--grupo", choices=("desarrollo", "evaluacion"), default="desarrollo")
+    ap.add_argument("--grupo", choices=("desarrollo", "evaluacion", "final"), default="desarrollo")
     ap.add_argument("--metodo", choices=("reglas", "modelo", "validacion"), default="reglas")
     ap.add_argument("--fallos", action="store_true", help="enseña cada fallo")
     args = ap.parse_args()

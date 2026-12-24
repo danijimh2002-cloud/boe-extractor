@@ -47,6 +47,13 @@ Se apuntan para que las etiquetas sean coherentes. No se usan para ajustar los m
 7. Si el primer párrafo de beneficiarios ya dice quién puede y luego lista requisitos, solo ese párrafo.
 8. Si "Beneficiarios" solo pone una condición, se anota ese párrafo tal cual.
 
+## Casos aparecidos al etiquetar el conjunto final
+
+1. Muchos plazos distintos, uno por tipo de ayuda: el plazo es `null`.
+2. Si el título solo dice "Orden" y el texto menciona dos ministerios: el que firma.
+3. Máximos distintos según la actuación: el más alto.
+4. Modificación que no dice cuántos beneficiarios hay: `cuantia_max_beneficiario` es `null`.
+
 ## Cómo rellenar
 
 1. Abre el documento y su entrada en `datos/etiquetas.json` (mismo `id`).

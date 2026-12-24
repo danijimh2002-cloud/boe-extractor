@@ -4,8 +4,8 @@ Extraer de convocatorias de ayudas y becas del BOE un JSON con organismo, plazo,
 y medir cuánto se equivoca cada método: reglas, modelo local y modelo local con validación.
 
 ## Estado
-Descarga, etiquetado de los 80 documentos y dos métodos medidos: reglas y modelo local. Falta el
-modelo local con validación.
+Los tres métodos están medidos sobre 30 documentos nuevos. El mejor es el modelo local con validación:
+87,9 % de los campos acertados.
 
 ## Cómo se han hecho las etiquetas
 Las propone un modelo de lenguaje: me hace preguntas sobre los criterios, respondo y él rellena las
@@ -13,7 +13,43 @@ fichas; después yo las corrijo y verifico contra el texto. Los criterios están
 `guia_etiquetado.md`. Además, un segundo asistente (Claude) las revisó y propuso correcciones, que
 aprobé antes de aplicarlas. No son, por tanto, etiquetas escritas desde cero a mano.
 
-## Resultados
+## Resultado principal: 30 documentos nuevos
+Descargados y etiquetados después de fijar el código de los tres métodos (commit `55d9820`).
+
+| Campo | Reglas | Modelo | Modelo + validación |
+|---|---|---|---|
+| tipo | 93 % | 100 % | 100 % |
+| organismo | 53 % | 43 % | 43 % |
+| plazo_numero | 100 % | 77 % | 97 % |
+| plazo_unidad | 100 % | 70 % | 97 % |
+| plazo_fecha_fin | 93 % | 100 % | 100 % |
+| cuantia_total | 60 % | 90 % | 90 % |
+| cuantia_max_beneficiario | 60 % | 93 % | 97 % |
+| beneficiarios | 73 % | 73 % | 80 % |
+| **Total** | **79,2 %** (190/240) | **80,8 %** (194/240) | **87,9 %** (211/240) |
+| Valores inventados | 3 | 6 | 4 |
+| Valores olvidados | 31 | 15 | 2 |
+| Valores erróneos | 16 | 25 | 23 |
+
+Las reglas y el modelo fallan en sitios distintos: las reglas en las cuantías y el modelo en los plazos.
+Por eso juntarlos, más unas comprobaciones sencillas, mejora a los dos.
+
+El organismo es el punto débil de los tres. Cinco documentos son de la misma fundación y repiten el
+mismo fallo, así que pesan mucho en una muestra de 30. La comparación es estricta: una tilde distinta
+cuenta como error.
+
+### Qué hace la validación (`src/validar.py`)
+Sin IA, sobre la respuesta del modelo: borra las cifras que no están en el texto, descarta las
+mensualidades como máximo, quita el máximo cuando repite el total y hay varios beneficiarios, completa
+los párrafos de beneficiarios cortados y rellena con las reglas los plazos y cuantías vacíos.
+
+Un defecto visto al medir, sin corregir: al completar un párrafo a veces conserva el «1.» o el «a)»
+inicial y cuenta como error.
+
+## Resultados anteriores: desarrollo y evaluación
+Los 50 de evaluación no sirven para medir la validación, porque sus fallos ya se habían visto al
+escribirla. En desarrollo la validación llega al 95,8 % (230/240).
+
 | Campo | Reglas, desarrollo (30) | Reglas, evaluación (50) | Modelo, desarrollo (30) | Modelo, evaluación (50) |
 |---|---|---|---|---|
 | tipo | 100 % | 92 % | 100 % | 100 % |
@@ -26,8 +62,8 @@ aprobé antes de aplicarlas. No son, por tanto, etiquetas escritas desde cero a 
 | beneficiarios | 93 % | 72 % | 90 % | 78 % |
 | **Total** | **98,3 %** (236/240) | **83,2 %** (333/400) | **90,4 %** (217/240) | **86,8 %** (347/400) |
 
-**Las cifras que cuentan son las de evaluación.** Las de desarrollo son optimistas porque cada método
-se ajustó mirando esos documentos.
+En esta tabla las cifras que cuentan son las de evaluación. Las de desarrollo son optimistas porque cada
+método se ajustó mirando esos documentos.
 
 | En los 50 de evaluación | Reglas | Modelo |
 |---|---|---|
@@ -76,6 +112,7 @@ En PowerShell, desde la carpeta del proyecto:
 .venv\Scripts\python -m src.evaluar --grupo evaluacion
 ollama pull qwen3.5:4b
 .venv\Scripts\python -m src.evaluar --metodo modelo --grupo evaluacion
+.venv\Scripts\python -m src.evaluar --metodo validacion --grupo final
 .venv\Scripts\python -m pytest
 ```
 
